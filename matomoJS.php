@@ -20,16 +20,10 @@
 
 function matomoJS()
 {
-    $qwUserName = $_COOKIE['group0_UserName'] ??  $_COOKIE['group1_UserName'] ?? '';
+    $ysUserName = $_COOKIE['group0_UserName'] ?? $_COOKIE['group1_UserName'] ?? '';
     $idsite = match ($_SERVER['HTTP_HOST']) {
-        'bj.qiuwenbaike.cn' => '1',
-        'licence.qiuwenbaike.cn' => '9',
-        'license.qiuwenbaike.cn' => '9',
-        'login.qiuwenbaike.cn' => '11',
-        'mnc.qiuwenbaike.cn' => '12',
-        'test.qiuwenbaike.cn' => '1',
-        'www.qiuwenbaike.cn' => '5',
-        'zh.qiuwenbaike.cn' => '5',
+        'youshou.wiki' => '1',
+        'www.youshou.wiki' => '1',
         default => '',
     };
 
@@ -37,8 +31,8 @@ function matomoJS()
         return '';
     } else {
         return <<<EOF
-        <script>(function(b,c,a){var d='&action_name='+b.title;c='&url='+a(c.href);var e=a(b.referrer)?'&urlref='+a(b.referrer):'';b='&uid='+a('$qwUserName');a=new XMLHttpRequest;a.open('post','https://www.qiuwenbaike.cn/rest.php/audit?idsite=$idsite&rec=1&send_image=1'+c+d+e+b+'&rand=1');a.send()})(document,location,encodeURIComponent);</script>
-        <noscript><img src='https://www.qiuwenbaike.cn/rest.php/audit?idsite=$idsite&rec=1&uid=$qwUserName' width='1' height='1' alt='' /></noscript>
+        <script>(function(b,c,a){var d='&action_name='+a(b.title);c='&url='+a(c.href);var e=a(b.referrer)?'&urlref='+a(b.referrer):'';b='&uid='+a('$ysUserName');a=new XMLHttpRequest;a.open('post','https://matomo.zorua.top/matomo.php?idsite=$idsite&rec=1&send_image=1'+c+d+e+b+'&rand=1');a.send()})(document,location,encodeURIComponent);</script>
+        <noscript><img src='https://matomo.zorua.top/matomo.php?idsite=$idsite&rec=1&uid=$ysUserName' width='1' height='1' alt='' /></noscript>
         EOF;
     }
 }

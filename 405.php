@@ -8,218 +8,193 @@ require_once __DIR__ . \DIRECTORY_SEPARATOR . 'getYear.php';
 # matomoJS()
 require_once __DIR__ . \DIRECTORY_SEPARATOR . 'matomoJS.php';
 ?>
-<!doctype html>
-<html lang="zh-hans" xml:lang="zh-hans">
-<!--
-	/**
-	 * SPDX-License-Identifier: LicenseRef-Qiuwen-PD
-	 * 
-	 * @license {@link https://www.qiuwenbaike.cn/wiki/QW:QWPD}
-	 * @license LicenseRef-Qiuwen-PD {@link https://www.qiuwenbaike.cn/wiki/QW:QWPD}
-	 */
-
-	/**
-	 * Copyright 2022-2025 Qiuwen Baike Contributors
-	 * The Work is available under the
-	 * "Qiuwen Public Domain Licence" (the "Licence");
-	 * You may obtain a copy of the Licence at
-	 * 
-	 * https://www.qiuwenbaike.cn/wiki/QW:QWPD
-	 * 
-	 * Read the Licence for details.
-	 */
-
-	-->
+<!DOCTYPE html>
+<html lang="zh">
 
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-	<meta name="theme-color" content="#36c" />
-	<link rel="sourcecode" href="https://git.qiuwen.net.cn/qiuwen/qiuwen-errorpages" />
-	<link rel="license" href="https://www.qiuwenbaike.cn/wiki/QW:QWPD" />
-	<title>不允许的方法 HTTP 405 Method Not
-		Allowed – 求闻百科，共笔求闻</title>
-	<style>
-		* {
-			margin: 0;
-			padding: 0;
-		}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="sourcecode" href="https://github.com/TopRealm/YsArchives-Errorpages" />
+    <link rel="copyright" href="https://creativecommons.org/licenses/by-sa/4.0/" />
+    <link rel="license" href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>HTTP 405 方法不允许 - 有兽档案馆，开放的有兽焉wiki</title>
+    <style>
+*{margin:0;padding:0}
+html{width:100%;background:#fff;color:#000;font-family:"Noto Serif","Source Serif","Noto Serif SC","Source Han Serif SC",Times New Roman,Times,STSong,SimSun,serif;line-height:1.75}
+body,html{min-height:100vh}
+body{display:flex;margin:0 auto;max-width:83vw;flex-wrap:wrap;flex-direction:column;justify-content:space-between}
+header{margin:10vh 0 0;padding-bottom:1em;border-bottom:5px solid #328c60}
+a img{border:0}
+main {
+    background: #f8faf9; /* 浅绿背景 */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(50, 140, 96, 0.1); /* 绿色系阴影 */
+    padding: 2.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
 
-		html {
-			color-scheme: light dark;
-			width: 100%;
-			background: #fff;
-			color: #000;
-			font-family:
-				'Source Serif 4', 'DejaVu Serif', 'Liberation Serif', 'Linux Libertine', 'Georgia', 'Calibri', 'Times New Roman', 'Source Han Serif SC', 'Noto Serif CJK SC', 'STSong', 'SimSun',
-				serif;
-			line-height: 1.75;
-		}
+main h1 {
+    font-size: 2.2rem;
+    color: #2d7353; /* 深于header绿色 */
+    line-height: 1.3;
+    border-bottom: 2px solid #e0efe8; /* 浅绿分隔线 */
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
 
-		body,
-		html {
-			min-height: 100vh;
-		}
+main h1 em {
+    color: #4a9b78; /* 主绿色调 */
+    font-size: 1.1rem;
+}
 
-		body {
-			display: flex;
-			margin: 0 auto;
-			max-width: 83vw;
-			flex-wrap: wrap;
-			flex-direction: column;
-			justify-content: space-between;
-		}
+main p {
+    margin: 1.2rem 0;
+    color: #3a3a3a; /* 深灰保持可读性 */
+    line-height: 1.8;
+}
 
-		header {
-			margin: 10vh 0 2.5vh;
-			padding-bottom: 1em;
-			border-bottom: 5px solid #36c;
-		}
+main b {
+    color: #328c60; /* 使用header绿色 */
+    padding: 0.2rem 0.4rem;
+    background: #e8f5f0; /* 浅绿背景突出 */
+    border-radius: 4px;
+}
 
-		header a {
-			font-size: 1.5em;
-			font-weight: bold;
-			color: #000;
-		}
+a {
+    transition: all 0.2s ease;
+    color:#36c;text-decoration:none;
+}
 
-		header a:hover {
-			text-decoration: none;
-		}
+main a{border-bottom: 1px dashed rgba(54, 204, 204, 0.3); /* 蓝色虚线装饰 */}
 
-		a img {
-			border: 0;
-			vertical-align: text-bottom;
-			margin: 0 5px;
-		}
+a:hover {
+    color: #2a8a5c; /* 悬停绿色 */
+    text-decoration: none;
+    border-bottom-style: solid;
+}
+em,footer{color:#777;font-style:normal}
+footer{margin:0 0 10vh;padding-top:1em;border-top:1px solid #eaecf0;font-size:.9em}
+.footer-links a{margin-right:.5em;white-space:nowrap}
+footer .footer-buttons{display:flex;margin-top:.5em;gap:.5em;flex-wrap:wrap;flex-direction:row;justify-content:flex-end}
 
-		main {
-			display: flex;
-			margin: 1em auto;
-			min-width: 70vw;
-			flex-wrap: wrap;
-			flex-direction: column;
-			padding: 1em;
-		}
+@media (max-width: 768px) {
+    main {
+        padding: 1.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+    main h1 {
+        font-size: 1.8rem;
+    }
+}
 
-		h1 {
-			line-height: 1.5;
-			font-size: 1.625em;
-			margin-top: 1em;
-			margin-bottom: 0.5em;
-		}
+@media (prefers-color-scheme: dark) {
+    html {
+        background: #121212;
+        color: #e0e0e0;
+    }
+    header {
+        border-bottom-color: #2d7353;
+    }
+    main {
+        background: #1e1e1e;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    main h1 {
+        color: #6bc29a;
+        border-bottom-color: #2d3833;
+    }
+    main h1 em {
+        color: #8fd4b0;
+    }
+    main p {
+        color: #cccccc;
+    }
+    main b {
+        color: #8fd4b0;
+        background: #2d3833;
+    }
+    a {
+        color: #66b3ff;
+    }
+    main a {
+        border-bottom-color: rgba(102, 179, 255, 0.3);
+    }
+    a:hover {
+        color: #6bc29a;
+    }
+    em, footer {
+        color: #aaa;
+    }
+    footer {
+        border-top-color: #333;
+    }
+    /* 针对黑色文字Logo的反色处理 */
+    header img[src*="%E6%96%87%E5%AD%97%E6%A0%87%E5%BF%97"] {
+        filter: brightness(0) invert(1);
+    }
 
-		p {
-			margin: 0.5em 0;
-		}
-
-		a {
-			color: #36c;
-			text-decoration: none;
-		}
-
-		a:hover {
-			text-decoration: underline;
-		}
-
-		em,
-		footer {
-			color: #777;
-			font-style: normal;
-		}
-
-		footer {
-			display: flex;
-			align-items: center;
-			place-content: center space-between;
-			flex-wrap: wrap;
-			margin: 2.5vh 0 10vh;
-			padding-top: 1em;
-			border-top: 1px solid #eaecf0;
-			font-size: 0.875em;
-			gap: 0.5em;
-		}
-
-		footer>div {
-			flex: 1 1 100%;
-		}
-
-		footer .footer-links a {
-			margin-right: 0.5em;
-			white-space: nowrap;
-		}
-
-		footer .footer-buttons {
-			display: flex;
-			margin-top: 0.5em;
-			gap: 0.5em;
-			flex-wrap: wrap;
-			flex-direction: row;
-			justify-content: flex-end;
-		}
-
-		@media screen and (prefers-color-scheme: dark) {
-			html {
-				box-shadow: none;
-				filter: invert(1) hue-rotate(180deg);
-			}
-
-			canvas,
-			img,
-			svg {
-				filter: invert(0) hue-rotate(0deg);
-			}
-		}
-	</style>
+    /* Footer图片适配 */
+    footer .footer-buttons img[src*="cc-by-sa"] {
+        filter: brightness(0) invert(1);
+    }
+    footer .footer-buttons img[src*="SafeLine"] {
+        filter: invert(1) hue-rotate(180deg);
+    }
+}
+    </style>
 </head>
-
-<body>
-	<header>
-		<a href="https://www.qiuwenbaike.cn" title="求闻百科">
-			<img src="https://assets.zhongwen.wiki/commons/wordmark/qiuwenbaike-with-favicon-and-slogan.png" width="238" height="35" alt="求闻百科，共笔求闻" />
-		</a>
-	</header>
-	<main>
-		<h1 class="title" id="http_405">
-			不允许的方法 <em>HTTP 405 Method Not Allowed</em>
-		</h1>
-		<p>很抱歉，您访问此地址时使用了不被允许的方法。</p>
-		<p>建议您更换请求方法，或者检查请求内容是否正确。</p>
-		<p>您可以返回<a href="/">首页</a>。</p>
-	</main>
-	<footer>
-		<div class="footer-copyright">
-			<p>© 2021-<?php echo getYear(); ?> 求闻百科贡献者；© 2022-<?php echo getYear(); ?> 无锡共笔全书网络有限责任公司</p>
-			<p>
-				求闻®、求闻百科®、共笔全书®、“求”字商标、“绿竹”图标等文字、图形、图文组合，均是本网站运营者——<a
-					href="https://www.gongbiquanshu.cn"
-					title="无锡共笔全书网络有限责任公司"
-					target="_blank"
-					rel="noopener noreferrer">无锡共笔全书网络有限责任公司</a>或其关联实体的商标或注册商标。
-			</p>
-		</div>
-		<div class="footer-links">
-			<a
-				class="qwlink qwlink-about"
-				href="https://www.qiuwenbaike.cn/wiki/Qiuwen:%E5%85%B3%E4%BA%8E%E6%B1%82%E9%97%BB%E7%99%BE%E7%A7%91"
-				title="关于“求闻”"
-				rel="noreferrer noopener"
-				target="_blank">关于“求闻”</a>
-			<a class="qwlink qwlink-tos" href="https://www.qiuwenbaike.cn/wiki/Qiuwen:%E7%94%A8%E6%88%B7%E5%8D%8F%E8%AE%AE" title="用户协议" rel="noreferrer noopener" target="_blank">用户协议</a>
-			<a
-				class="qwlink qwlink-pipp"
-				href="https://www.qiuwenbaike.cn/wiki/Qiuwen:%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%96%B9%E9%92%88"
-				title="个人信息保护方针"
-				rel="noreferrer noopener"
-				target="_blank">个人信息保护方针</a>
-			<a class="govlink govlink-icp" href="https://beian.miit.gov.cn/" title="中华人民共和国工业和信息化部ICP/IP地址/域名信息备案管理系统" rel="noreferrer noopener" target="_blank">苏ICP备2022013164号</a>
-			<a class="govlink govlink-ga" href="http://beian.mps.gov.cn/" title="中华人民共和国公安部全国互联网安全管理平台" rel="noreferrer noopener" target="_blank">苏公网安备32021302000963号</a>
-		</div>
-		<div class="footer-buttons">
-			<a href="https://www.qiuwenbaike.cn" title="“求闻”计划网站" target="_blank" rel="noopener noreferrer"><img alt="“求闻”计划网站" width="88" height="31" src="https://assets.zhongwen.wiki/commons/button/qiuwen.png" /></a>
-			<a href="https://www.gongbiquanshu.cn" title="共笔全书旗下网站" target="_blank" rel="noopener noreferrer"><img alt="共笔全书旗下网站" class="img" width="88" height="31" src="https://assets.zhongwen.wiki/commons/button/gbqs.png" /></a>
-		</div>
-	</footer>
-	<?php echo matomoJS(); ?>
-</body>
+<header>
+    <a href="https://youshou.wiki" title="有兽档案馆">
+        <img src="https://image.youshou.wiki/e/e1/%E6%9C%89%E5%85%BD%E6%A1%A3%E6%A1%88%E9%A6%86%E7%BB%BF%E8%89%B2%E5%9B%BE%E4%B9%A6Logo.svg"
+            width="50" height="50" alt="有兽档案馆 - 开源的有兽焉wiki" />
+        <img src="https://image.youshou.wiki/4/4f/%E6%9C%89%E5%85%BD%E6%A1%A3%E6%A1%88%E9%A6%86%E6%96%87%E5%AD%97%E6%A0%87%E5%BF%97.svg"
+            width="150" height="50" alt="有兽档案馆 - 开源的有兽焉wiki" />
+    </a>
+</header>
+<main>
+    <h1>
+        方法不允许<em>（HTTP 405）</em><br>Method Not Allowed
+    </h1>
+    <p>
+        很抱歉，此请求使用的HTTP方法不被允许。<br>Sorry, the HTTP method used in this request is not allowed.
+    </p>
+    <p>
+        若您有任何疑问，请联系QQ群：<b>643632328</b>。<br>Any inquires should be sent to <b>643632328</b>.
+    </p>
+    <p>
+        您可以使用允许的方法访问或返回<a href="/">首页</a>。<br>You may try with an allowed method or return to the <a href="/">home page</a>.
+    </p>
+</main>
+<footer>
+    <div class="footer-copyright">
+        <p>© 2023 - <?php echo getYear(); ?> 有兽档案馆</p>
+        <p>
+            有兽档案馆原创文字、图形、图文组合，均是本网站运营者或其关联实体的标志或注册标志。<br>
+有兽档案馆内出现的类似"有兽焉®"、"有兽焉"Logo、分子互动"FENZ"Logo、"非人哉®"等，是分子互动的注册商标。其权利归北京分子互动文化传播有限公司（FENZ, Inc.）所有，其他商标如在本站内展现，商标权利归其权利人所有。
+        </p>
+    </div>
+    <div class="footer-links">
+        <a class="ysliblink ysliblink-about"
+            href="https://youshou.wiki/wiki/LIB:ABOUT" target="_blank">关于有兽档案馆</a>
+        <a class="ysliblink ysliblink-tos" href="https://youshou.wiki/wiki/LIB:TOS"
+            rel="noreferrer noopener" target="_blank">用户协议</a>
+        <a class="ysliblink ysliblink-pipp"
+            href="https://youshou.wiki/wiki/LIB:PIPP"
+            rel="noreferrer noopener" target="_blank">隐私保护</a>
+        <a class="source source-code" href="https://github.com/TopRealm/YsArchives-Errorpages" rel="noreferrer noopener"
+            target="_blank">错误页面源码地址（GNU ver.2）</a>
+        <a class="govlink govlink-icp" href="https://beian.miit.gov.cn/" rel="noreferrer noopener"
+            target="_blank">晋ICP备2023005192号</a>
+    </div>
+    <div class="footer-buttons">
+        <a href="https://youshou.wiki/" title="有兽档案馆授权协议" target="_blank" rel="noopener noreferrer"><img
+                alt="授权协议" width="88" height="31"
+                src="https://youshou.wiki/resources/assets/cc-by-sa.svg" /></a>
+    </div>
+</footer>
+<?php echo matomoJS(); ?>
 
 </html>

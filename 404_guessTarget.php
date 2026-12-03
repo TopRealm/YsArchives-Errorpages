@@ -43,8 +43,8 @@ function getTarget()
     ) {
         // "/w/Foo" -> "/wiki/Foo"
         $target = '/wiki/' . $matches[1];
-    } elseif (preg_match('/^\/(lib|有兽档案馆|wp|help|h|special|file|image|media|template|t|module)(:|：)(.*)/i', $url, $matches)) {
-        // "/qw:Foo" -> "/wiki/qw:Foo"
+    } elseif (preg_match('/^\/(lib|有兽档案馆|wp|help|h|special|file|image|media|template|t|module|user|category|talk|mediawiki|同人|草稿|SMW数据|用户|分类|讨论|对话|帮助|模板|文件|媒体|特殊|专案)(:|：)(.*)/iu', $url, $matches)) {
+        // "/lib:Foo" -> "/wiki/lib:Foo"；含本站自定义命名空间（同人/草稿/SMW数据）
         $target = '/wiki/' . $matches[1] . ':' . $matches[3];
     } elseif (preg_match('/^\/(?:wiki)(.*)/i', $url, $matches)) {
         // "/wikiFoo" -> "/wiki/Foo"
